@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sprint 2 · Gestió de processos</title>
+<title>Sprint 2 · Gestió de processos, còpies de seguretat i automatització</title>
 <link rel="stylesheet" href="../css/estils.css">
 </head>
 <body>
@@ -16,8 +16,8 @@
   </nav>
   <div class="hero-titol">
     <p class="miguetes"><a href="../index.html">Portada</a> / <a href="../sprints.html">Índex de sprints</a> / Sprint 2</p>
-    <h1>Sprint 2 · Gestió de processos</h1>
-    <p class="subtitol">Missió: El servidor va lent · Administració de processos a Ubuntu</p>
+    <h1>Sprint 2 · Processos, còpies de seguretat i automatització</h1>
+    <p class="subtitol">Part 1: Gestió de processos · Part 2: Còpies de seguretat i tasques programades a Ubuntu</p>
   </div>
 </header>
 
@@ -29,19 +29,31 @@
         <tr><th>#</th><th>Apartat</th></tr>
       </thead>
       <tbody>
-        <tr><td>0</td><td><a href="#nivell0">Nivell 0 · Preparació de l'entorn i permisos</a></td></tr>
-        <tr><td>1</td><td><a href="#nivell1">Nivell 1 · Reconeixement i arbre de processos</a></td></tr>
-        <tr><td>2</td><td><a href="#nivell2">Nivell 2 · Monitoratge de CPU i memòria</a></td></tr>
-        <tr><td>3</td><td><a href="#nivell3">Nivell 3 · Filtratge i interrogatori amb ps i pgrep</a></td></tr>
-        <tr><td>4</td><td><a href="#nivell4">Nivell 4 · Primer pla i segon pla (jobs)</a></td></tr>
-        <tr><td>5</td><td><a href="#nivell5">Nivell 5 · Gestió de prioritats (nice i renice)</a></td></tr>
-        <tr><td>6</td><td><a href="#nivell6">Nivell 6 · Enviament de senyals (SIGTERM, SIGKILL, STOP/CONT)</a></td></tr>
-        <tr><td>7</td><td><a href="#nivell7">Nivell 7 · Persistència amb nohup i neteja final</a></td></tr>
+        <tr><td colspan="2"><strong>Part 1 · Gestió de processos (Missió: El servidor va lent)</strong></td></tr>
+        <tr><td>1.0</td><td><a href="#nivell0">Nivell 0 · Preparació de l'entorn i permisos</a></td></tr>
+        <tr><td>1.1</td><td><a href="#nivell1">Nivell 1 · Reconeixement i arbre de processos</a></td></tr>
+        <tr><td>1.2</td><td><a href="#nivell2">Nivell 2 · Monitoratge de CPU i memòria</a></td></tr>
+        <tr><td>1.3</td><td><a href="#nivell3">Nivell 3 · Filtratge i interrogatori amb ps i pgrep</a></td></tr>
+        <tr><td>1.4</td><td><a href="#nivell4">Nivell 4 · Primer pla i segon pla (jobs)</a></td></tr>
+        <tr><td>1.5</td><td><a href="#nivell5">Nivell 5 · Gestió de prioritats (nice i renice)</a></td></tr>
+        <tr><td>1.6</td><td><a href="#nivell6">Nivell 6 · Enviament de senyals (SIGTERM, SIGKILL, STOP/CONT)</a></td></tr>
+        <tr><td>1.7</td><td><a href="#nivell7">Nivell 7 · Persistència amb nohup i neteja final</a></td></tr>
+
+        <tr><td colspan="2"><strong>Part 2 · Còpies de seguretat i automatització (Escape room: L'arxiu perdut)</strong></td></tr>
+        <tr><td>2.0</td><td><a href="#copies-nivell0">Nivell 0 · Preparació del disc, particions i fstab</a></td></tr>
+        <tr><td>2.1</td><td><a href="#copies-sala1">Sala 1 · Còpia completa amb cp</a></td></tr>
+        <tr><td>2.2</td><td><a href="#copies-sala2">Sala 2 · Còpia incremental i segura amb rsync</a></td></tr>
+        <tr><td>2.3</td><td><a href="#copies-sala3">Sala 3 · Imatge de partició sector a sector amb dd</a></td></tr>
+        <tr><td>2.4</td><td><a href="#copies-sala4">Sala 4 · Còpia completa i incremental amb Déjà Dup</a></td></tr>
+        <tr><td>2.5</td><td><a href="#copies-sala5">Sala 5 · Automatització de còpies nocturnes amb cron</a></td></tr>
+        <tr><td>2.6</td><td><a href="#copies-sala6">Sala 6 · Informe diari amb anacron i frase secreta</a></td></tr>
       </tbody>
     </table>
 
+    <!-- ================= PART 1: GESTIÓ DE PROCESSOS ================= -->
+
     <article class="apartat" id="nivell0">
-      <h2>0. Preparació de l'entorn i permisos</h2>
+      <h2>1.0. Preparació de l'entorn i permisos</h2>
       <p>En aquesta primera fase s'ha creat el directori de treball <code>~/missio</code> i s'han redactat els cinc scripts de la simulació (<code>minador</code>, <code>backup_nocturn</code>, <code>espia</code>, <code>descarrega.sh</code> i <code>sospitosos.sh</code>). Per poder-los executar, se'ls ha atorgat el <strong>permís d'execució</strong> mitjançant <code>chmod +x</code> i s'ha llançat el sabotatge en segon pla.</p>
       <ul>
         <li><code>mkdir ~/missio && cd ~/missio</code>: creació i accés al directori de la pràctica.</li>
@@ -53,8 +65,8 @@
     </article>
 
     <article class="apartat" id="nivell1">
-      <h2>1. Reconeixement i arbre de processos</h2>
-      <p>Un procés és una instància d'un programa en execució identificat per un número únic (<strong>PID</strong>) i creat per un procés pare (<strong>PPID</strong>). Mitjançant <code>ps</code> i <code>pstree</code> s'han localitzat els processos sospitosos i s'ha comprovat que, en acabar el script llançador, han quedat <strong>orfes</strong> i han estat adoptats per <code>systemd</code>.</p>
+      <h2>1.1. Reconeixement i arbre de processos</h2>
+      <p>Un procés és una instància d'un programa en execució identificat per un número únic (<strong>PID</strong>) i creat per un procés pare (<strong>PPID</strong>). Mitjançant <code>ps</code> i <code>pstree</code> s'han localitzat els processos sospitosos i s'ha comprovat que, en acabar l'script llançador, han quedat <strong>orfes</strong> i han estat adoptats per <code>systemd</code>.</p>
       <ul>
         <li><code>echo $$</code> i <code>ps -A | wc -l</code>: consulta del PID de la shell actual i recompte total de processos del sistema.</li>
         <li><code>ps -u $USER</code>: llistat dels processos actius de l'usuari.</li>
@@ -65,7 +77,7 @@
     </article>
 
     <article class="apartat" id="nivell2">
-      <h2>2. Monitoratge de CPU i memòria</h2>
+      <h2>1.2. Monitoratge de CPU i memòria</h2>
       <p>Per identificar quins processos saturen el rendiment del servidor s'ha utilitzat el monitor interactiu <code>top</code>. S'ha detectat que els dos processos <code>minador</code> consumeixen cadascun el <strong>50% del nucli 0 de la CPU</strong> (100% en conjunt), mentre que amb l'ordre <code>ps</code> s'ha obtingut el rànquing estàtic de consum.</p>
       <ul>
         <li><code>top</code> (tecles <code>P</code>, <code>M</code> i <code>1</code>): ordenació en temps real per CPU, memòria i desglossament per nuclis.</li>
@@ -76,7 +88,7 @@
     </article>
 
     <article class="apartat" id="nivell3">
-      <h2>3. Filtratge i interrogatori amb ps i pgrep</h2>
+      <h2>1.3. Filtratge i interrogatori amb ps i pgrep</h2>
       <p>Per obtenir les dades precises de cada procés sospitós sense soroll visual, s'han combinat filtres de text i consultes de columnes específiques. Això ha permès verificar el seu estat (<code>R</code> en execució, <code>S</code> dormint) i confirmar el seu procés pare.</p>
       <ul>
         <li><code>ps aux | grep [m]inador</code> i <code>pgrep -l 'minador|espia|backup'</code>: filtratge net dels PID i noms.</li>
@@ -88,7 +100,7 @@
     </article>
 
     <article class="apartat" id="nivell4">
-      <h2>4. Primer pla i segon pla (jobs)</h2>
+      <h2>1.4. Primer pla i segon pla (jobs)</h2>
       <p>S'ha monitorat el fitxer <code>progres.txt</code> des d'un segon terminal (T2) mitjançant <code>watch -n 1</code> mentre es gestionava l'execució de <code>descarrega.sh</code> a T1. S'ha comprovat la diferència entre tenir un procés ocupant el terminal en <strong>primer pla</strong>, congelar-lo temporalment o executar-lo en <strong>segon pla</strong>.</p>
       <ul>
         <li><code>Ctrl + Z</code>: atura el procés en primer pla (estat <code>T</code>) i congela el progrés a T2.</li>
@@ -96,24 +108,24 @@
         <li><code>bg %1</code> i <code>fg %1</code>: reprèn l'execució en segon pla (alliberant el terminal) o la retorna al primer pla.</li>
       </ul>
       <img src="../img/Captura de pantalla de 2026-11-17 18-37-55.png" alt="Captura 5: Seqüència de Ctrl+Z, jobs -l, bg i fg a T1 amb el monitor watch a T2">
-      <img src="../img/Captura de pantalla de 2026-11-17 18-38-03.png">
+      <img src="../img/Captura de pantalla de 2026-11-17 18-38-03.png" alt="Captura 5b: Evolució del progrés en segon pla">
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
     </article>
 
     <article class="apartat" id="nivell5">
-      <h2>5. Gestió de prioritats (nice i renice)</h2>
+      <h2>1.5. Gestió de prioritats (nice i renice)</h2>
       <p>A Linux, el repartiment de CPU es regula amb el valor <strong>nice</strong> (de <code>-20</code> màxima prioritat a <code>19</code> mínima prioritat). Un usuari normal només pot reduir la prioritat dels seus processos, però amb privilegis de <code>root</code> s'ha assignat un valor de <code>-10</code> a la descàrrega urgent, fent que passi d'un 33% a <strong>més del 80% d'ús de CPU</strong>.</p>
       <ul>
         <li><code>renice -n -10 -p PID</code>: retorna <em>Permission denied</em> en executar-se sense privilegis.</li>
         <li><code>sudo renice -n -10 -p PID</code>: augmenta la prioritat de <code>descarrega.sh</code> i accelera la velocitat de descàrrega.</li>
       </ul>
-      <img src="../img/Captura de pantalla de 2026-11-17 18-46-55.png" alt="Captura 6: top mostrant descarrega.sh amb NI -10 i >80% de CPU mentre avança a T2">
-      <img src="../img/Captura de pantalla de 2026-11-17 18-47-19.png" alt="Captura 6: top mostrant descarrega.sh amb NI -10 i >80% de CPU mentre avança a T2">
+      <img src="../img/Captura de pantalla de 2026-11-17 18-46-55.png" alt="Captura 6: top mostrant descarrega.sh amb NI -10 i més del 80% de CPU">
+      <img src="../img/Captura de pantalla de 2026-11-17 18-47-19.png" alt="Captura 6b: Progrés accelerat a T2 després del canvi de prioritat">
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
     </article>
 
     <article class="apartat" id="nivell6">
-      <h2>6. Enviament de senyals (SIGTERM, SIGKILL, STOP/CONT)</h2>
+      <h2>1.6. Enviament de senyals (SIGTERM, SIGKILL, STOP/CONT)</h2>
       <p>Per neutralitzar els processos no desitjats s'ha seguit el protocol recomanat: enviar primer el senyal ordenat <code>SIGTERM</code> (15) i reservar <code>SIGKILL</code> (9) només per als processos que l'ignoren. Pel que fa a la còpia de seguretat legítima (<code>backup_nocturn</code>), s'ha posat en pausa temporal sense destruir-la.</p>
       <ul>
         <li><code>kill PID</code> (<code>SIGTERM</code>): tanca correctament els dos processos <code>minador</code>, però és ignorat pel <code>trap</code> de <code>espia</code>.</li>
@@ -125,15 +137,106 @@
     </article>
 
     <article class="apartat" id="nivell7">
-      <h2>7. Persistència amb nohup i neteja final</h2>
+      <h2>1.7. Persistència amb nohup i neteja final</h2>
       <p>Quan es tanca un terminal, els processos que en depenen reben el senyal <code>SIGHUP</code> i finalitzen. Per evitar que la descàrrega es perdi en tancar la finestra, s'ha llançat amb l'ordre <code>nohup</code>, aconseguint que ignori el tancament, sigui adoptada per <code>systemd</code> i acabi completament. Finalment, s'han aturat tots els processos de prova amb <code>pkill</code>.</p>
       <ul>
         <li><code>nohup ./descarrega.sh &</code>: desvincula el procés del senyal <code>SIGHUP</code> en tancar el terminal.</li>
         <li><code>pstree -ps $(pgrep descarrega)</code>: verifica que <code>systemd</code> n'ha assumit el control.</li>
         <li><code>pkill 'minador|espia|backup_nocturn|descarrega'</code>: neteja final de tots els processos de la missió.</li>
       </ul>
-      <img src="../img/Captura de pantalla de 2026-11-17 18-57-27.png" alt="Captura 8: Descàrrega completada amb nohup a T2 i pstree -ps mostrant systemd com a pare">
-      <img src="../img/Captura de pantalla de 2026-11-17 19-00-37.png" alt="Captura 8: Descàrrega completada amb nohup a T2 i pstree -ps mostrant systemd com a pare">
+      <img src="../img/Captura de pantalla de 2026-11-17 18-57-27.png" alt="Captura 8: Descàrrega completada amb nohup a T2">
+      <img src="../img/Captura de pantalla de 2026-11-17 19-00-37.png" alt="Captura 8b: pstree -ps mostrant systemd com a procés pare">
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+    </article>
+
+    <!-- ================= PART 2: CÒPIES DE SEGURETAT I AUTOMATITZACIÓ ================= -->
+
+    <article class="apartat" id="copies-nivell0">
+      <h2>2.0. Preparació del disc, particions i fstab</h2>
+      <p>Abans de fer còpies de seguretat cal disposar d'un suport separat de l'original (aplicant la <strong>regla 3-2-1</strong>). S'ha afegit un disc virtual nou d'1 GB (<code>/dev/sdc</code>) a VirtualBox i s'ha dividit en dues particions <code>ext4</code>: <code>copies</code> (800 MB) i <code>caixa</code> (la resta). S'ha configurat el muntatge automàtic a <code>/etc/fstab</code> fent-ne abans una còpia de seguretat (<code>/etc/fstab.copia</code>) i s'han creat els scripts <code>crea_sala.sh</code> i <code>desastre.sh</code> dins de <code>~/escape</code>.</p>
+      <ul>
+        <li><code>sudo fdisk /dev/sdc</code> i <code>sudo mkfs.ext4 -L ...</code>: creació i formatatge de les particions <code>/dev/sdc1</code> (<code>copies</code>) i <code>/dev/sdc2</code> (<code>caixa</code>).</li>
+        <li><code>/etc/fstab</code>: muntatge de <code>/mnt/copies</code> per <code>UUID</code> i de <code>/mnt/caixa</code> per <code>LABEL=caixa</code> (perquè en formatar-la a la Sala 3 l'UUID canvia).</li>
+        <li><code>sudo systemctl daemon-reload && sudo mount -a</code> i <code>sudo chown $USER: /mnt/copies</code>: aplicació del muntatge i permisos d'escriptura per a l'usuari.</li>
+        <li><code>./crea_sala.sh</code> i <code>lsblk -f /dev/sdc</code>: inicialització de l'escape room i verificació de les particions muntades.</li>
+      </ul>
+      <img src="../img/Captura de pantalla de 2026-11-24 19-39-22.png" alt="Captura 1 (Còpies): Sortida de lsblk -f /dev/sdc amb les dues particions muntades i ./crea_sala.sh">
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+    </article>
+
+    <article class="apartat" id="copies-sala1">
+      <h2>2.1. Sala 1 · Còpia completa amb cp</h2>
+      <p>En la primera sala s'ha fet una <strong>còpia completa</strong> de la carpeta <code>~/sala</code> al disc extern mitjançant <code>cp -a</code>, que copia directoris recursivament preservant permisos, propietaris i dates. Després de provocar el primer desastre (eliminació de la carpeta <code>expedients</code>), s'ha restaurat des de la còpia per recuperar la primera clau. Aquest mètode és senzill, però no detecta canvis i torna a copiar tots els fitxers cada vegada.</p>
+      <ul>
+        <li><code>cp -a ~/sala /mnt/copies/sala_cp</code>: còpia completa de la sala al disc de còpies.</li>
+        <li><code>./desastre.sh 1</code> i <code>ls ~/sala</code>: simulació de pèrdua de <code>~/sala/expedients</code>.</li>
+        <li><code>cp -a /mnt/copies/sala_cp/expedients ~/sala/</code> i <code>cat ~/sala/expedients/clau1.txt</code>: restauració i lectura de la clau 1.</li>
+      </ul>
+      <img src="../img/Captura de pantalla de 2026-11-24 19-41-37.png" alt="Captura 2 (Còpies): ls ~/sala després del desastre 1 i recuperació de la clau de la sala 1">
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+    </article>
+
+    <article class="apartat" id="copies-sala2">
+      <h2>2.2. Sala 2 · Còpia incremental i segura amb rsync</h2>
+      <p>Amb <code>rsync</code> s'han realitzat <strong>còpies incrementals</strong> que només transfereixen els fitxers nous o modificats. Després del desastre 2 (esborrat de <code>clau2.txt</code>), s'ha utilitzat <code>--dry-run</code> juntament amb <code>--delete</code> per comprovar el risc d'esborrar fitxers també de la còpia si es sincronitza sense revisar. Finalment, s'ha recuperat la clau i s'ha sincronitzat un esborrat legítim guardant els arxius eliminats en una carpeta de respatller.</p>
+      <ul>
+        <li><code>rsync -av ~/sala/ /mnt/copies/sala_rsync/</code>: còpia inicial i posterior sincronització incremental (només copia <code>cita.txt</code>).</li>
+        <li><code>rsync -av --delete --dry-run ~/sala/ /mnt/copies/sala_rsync/</code>: simulació preventiva que avisa de <code>deleting fotos/clau2.txt</code>.</li>
+        <li><code>rsync -av /mnt/copies/sala_rsync/fotos/clau2.txt ~/sala/fotos/</code>: recuperació de la clau 2 en sentit invers.</li>
+        <li><code>rsync -av --delete --backup --backup-dir=/mnt/copies/esborrats ...</code>: sincronització segura que desa <code>cita.txt</code> a <code>/mnt/copies/esborrats</code>.</li>
+      </ul>
+      <img src="../img/Captura de pantalla de 2026-11-24 19-46-45.png" alt="Captura 3 (Còpies): Sortida de --dry-run, clau de la sala 2 i contingut de /mnt/copies/esborrats">
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+    </article>
+
+    <article class="apartat" id="copies-sala3">
+      <h2>2.3. Sala 3 · Imatge de partició sector a sector amb dd</h2>
+      <p>A diferència d'una còpia de fitxers, <code>dd</code> genera una <strong>imatge exacta sector a sector</strong> de tota una partició (incloent-hi el sistema de fitxers i els blocs buits). S'ha desmuntat <code>/mnt/caixa</code>, s'ha clonat <code>/dev/sdc2</code> a un fitxer <code>.img</code> i se n'ha verificat la integritat amb <code>sha256sum</code>. Quan el desastre 3 ha formatat la partició deixant-la buida (només <code>lost+found</code>), s'ha bolcat la imatge de nou sobre el disc per recuperar la clau 3.</p>
+      <ul>
+        <li><code>sudo umount /mnt/caixa</code> i <code>sudo dd if=/dev/sdc2 of=/mnt/copies/caixa.img bs=1M status=progress</code>: creació de la imatge de la caixa forta.</li>
+        <li><code>sudo sha256sum /dev/sdc2 /mnt/copies/caixa.img</code>: verificació criptogràfica amb dos <em>hashes</em> idèntics.</li>
+        <li><code>./desastre.sh 3</code> i <code>ls /mnt/caixa</code>: formatatge de la partició i comprovació de la pèrdua de dades.</li>
+        <li><code>sudo dd if=/mnt/copies/caixa.img of=/dev/sdc2 bs=1M status=progress</code>: restauració de la partició i lectura de <code>/mnt/caixa/clau3.txt</code>.</li>
+      </ul>
+      <img src="../img/Captura de pantalla de 2026-11-24 19-57-29.png" alt="Captura 4 (Còpies): Hashes sha256sum iguals, ls /mnt/caixa buit i clau de la sala 3 recuperada">
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+    </article>
+
+    <article class="apartat" id="copies-sala4">
+      <h2>2.4. Sala 4 · Còpia completa i incremental amb Déjà Dup</h2>
+      <p>S'ha utilitzat l'eina gràfica de còpies de seguretat d'Ubuntu (<strong>Déjà Dup</strong>) per protegir la carpeta <code>~/sala</code> guardant els arxius a <code>/mnt/copies/dejadup</code>. S'ha executat una primera còpia completa, s'ha afegit un fitxer nou (<code>segona.txt</code>) i s'ha fet una segona còpia incremental. Després del desastre 4, s'ha restaurat <code>clau4.txt</code> directament des de la interfície gràfica.</p>
+      <ul>
+        <li><code>sudo apt install deja-dup</code> i <code>mkdir -p /mnt/copies/dejadup</code>: instal·lació de l'eina i preparació del destí local.</li>
+        <li>Configuració a <em>Còpies de seguretat</em>: selecció exclusiva de <code>~/sala</code>, primera còpia completa i segona còpia incremental.</li>
+        <li><code>./desastre.sh 4</code>, restauració gràfica de <code>notes/clau4.txt</code> i comprovació amb <code>cat ~/sala/notes/clau4.txt</code>.</li>
+      </ul>
+      <img src="../img/Captura de pantalla de 2026-11-24 20-16-24.png" alt="Captura 5 (Còpies): Finestra de Déjà Dup amb les còpies realitzades i clau de la sala 4">
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+    </article>
+
+    <article class="apartat" id="copies-sala5">
+      <h2>2.5. Sala 5 · Automatització de còpies nocturnes amb cron</h2>
+      <p>Per automatitzar les còpies en un servidor que funciona de manera contínua s'ha configurat <strong>cron</strong>. S'ha creat l'script <code>~/escape/copia_nit.sh</code> utilitzant la ruta absoluta <code>/usr/bin/rsync</code> (ja que <code>cron</code> treballa amb un entorn reduït) i un registre a <code>~/copies.log</code>. La condició <code>[ ! -t 1 ]</code> garanteix que la clau 5 només s'escriu quan l'executa <code>cron</code> sense terminal. Després de validar-lo cada minut, s'ha deixat programat cada nit a les 2:00.</p>
+      <ul>
+        <li><code>~/escape/copia_nit.sh</code>: script de còpia automàtica amb <code>rsync</code> i registre temporal a <code>~/copies.log</code>.</li>
+        <li><code>crontab -e</code> amb <code>* * * * * /home/$USER/escape/copia_nit.sh</code>: prova d'execució cada minut per obtenir la clau 5.</li>
+        <li><code>0 2 * * * /home/$USER/escape/copia_nit.sh</code> i <code>crontab -l</code>: programació definitiva diària a les 02:00 h.</li>
+      </ul>
+      <img src="../img/Captura de pantalla de 2026-11-24 20-34-13.png" alt="Captura 6 (Còpies): Registre ~/copies.log amb la clau de la sala 5 i sortida de crontab -l">
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+    </article>
+
+    <article class="apartat" id="copies-sala6">
+      <h2>2.6. Sala 6 · Informe diari amb anacron i frase secreta</h2>
+      <p>A diferència de <code>cron</code>, <strong>anacron</strong> assegura l'execució de tasques periòdiques encara que l'equip hagi estat apagat a l'hora prevista. S'ha creat l'script <code>/etc/cron.daily/informe-sala</code> (sense extensió, ja que <code>run-parts</code> ignora noms amb punt) que registra l'estat del sistema i la clau 6 a <code>/var/log/informe-sala.log</code>. S'ha reduït el retard a 1 minut a <code>/etc/anacrontab</code>, s'ha esborrat la marca de data i s'ha reiniciat la màquina per comprovar l'execució automàtica i reunir la frase secreta final.</p>
+      <ul>
+        <li><code>/etc/cron.daily/informe-sala</code> i <code>run-parts --test /etc/cron.daily</code>: creació de l'script executable i comprovació de detecció.</li>
+        <li><code>/etc/anacrontab</code> (<code>1 1 cron.daily run-parts --report /etc/cron.daily</code>): configuració de període diari i retard d'1 minut.</li>
+        <li><code>sudo rm /var/spool/anacron/cron.daily && sudo reboot</code>: eliminació de la marca temporal i reinici del sistema.</li>
+        <li><code>cat /var/log/informe-sala.log</code> i <code>sudo cat /var/spool/anacron/cron.daily</code>: verificació de l'informe, nova marca de data i frase secreta amb <code>echo</code>.</li>
+      </ul>
+      <img src="../img/Captura de pantalla de 2026-11-24 20-44-04.png" alt="Captura 7 (Còpies): Sortida de /var/log/informe-sala.log i marca d'anacron després de reiniciar">
+      <img src="../img/Captura de pantalla de 2026-11-24 20-52-07.png" alt="Captura 7b (Còpies): Frase secreta completa amb les sis claus">
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
     </article>
   </section>
@@ -146,7 +249,7 @@
     </a>
     <span>Contingut sota llicència <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a></span>
   </p>
-  <p class="autoria">Autor/a: <strong>Jeyson Diaz </strong> · Sprint 2 · Sistemes Operatius (ISOPJ1)</p>
+  <p class="autoria">Autor/a: <strong>Jeyson Diaz</strong> · Sprint 2 · Sistemes Operatius (ISOPJ1)</p>
 </footer>
 
 </body>
