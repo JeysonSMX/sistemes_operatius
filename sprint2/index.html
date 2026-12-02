@@ -56,7 +56,6 @@
         <tr><td>3.4</td><td><a href="#usuaris-nivell4">Nivell 4 · Fitxes privades amb permisos numèrics (chmod 640)</a></td></tr>
         <tr><td>3.5</td><td><a href="#usuaris-nivell5">Nivell 5 · Rutina setmanal amb permisos simbòlics (chmod g+w)</a></td></tr>
         <tr><td>3.6</td><td><a href="#usuaris-nivell6">Nivell 6 · Entorn d'usuari (.bashrc) i carta de benvinguda (/etc/skel)</a></td></tr>
-        <tr><td>3.7</td><td><a href="#usuaris-final">Fi de la missió · Validació final i neteja</a></td></tr>
       </tbody>
     </table>
 
@@ -336,19 +335,8 @@
         <li><code>echo "Benvingut o benvinguda al gimnàs Ritme" | sudo tee /etc/skel/benvinguda.txt</code>: creació de la plantilla global per a nous comptes.</li>
         <li><code>sudo useradd -m -s /bin/bash pol</code> i <code>sudo ls -a /home/pol</code>: comprovació que <code>/home/pol</code> hereta automàticament <code>benvinguda.txt</code>.</li>
       </ul>
-      <img src="../img/Captura de pantalla de 2026-12-02 11-42-34.png" alt="Captura 6 (Usuaris): Execució de l'àlies entreno de Rita i verificació de /home/pol/benvinguda.txt">
-      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
-    </article>
-
-    <article class="apartat" id="usuaris-final">
-      <h2>3.7. Fi de la missió · Validació final i neteja</h2>
-      <p>Un cop superades les sis portes de comprovació, s'ha executat la verificació final de l'script <code>porta.sh</code> per confirmar que tots els requisits d'usuaris, grups, permisos i entorn del gimnàs funcionen correctament. Finalment, s'ha fet la neteja de l'usuari temporal de prova i de la plantilla d'<code>/etc/skel</code> per deixar el sistema en ordre.</p>
-      <ul>
-        <li><code>sudo bash ~/porta.sh final</code>: obertura de la porta final i confirmació global de la pràctica.</li>
-        <li><code>sudo userdel -r pol</code>: eliminació de l'usuari de prova juntament amb el seu directori personal.</li>
-        <li><code>sudo rm /etc/skel/benvinguda.txt</code>: retirada de la plantilla de prova de <code>/etc/skel</code>.</li>
-      </ul>
-      <img src="../img/Captura de pantalla de 2026-12-02 11-42-58.png" alt="Captura 7 (Usuaris): Execució de sudo bash ~/porta.sh final amb totes les portes obertes">
+      <img src="../img/Captura de pantalla de 2026-12-02 11-42-34.png" alt="Captura 6a (Usuaris): Execució de l'àlies entreno de Rita">
+      <img src="../img/Captura de pantalla de 2026-12-02 11-42-58.png" alt="Captura 6b (Usuaris): Verificació de la carta de benvinguda a /home/pol">
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
     </article>
   </section>
