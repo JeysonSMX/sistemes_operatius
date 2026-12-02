@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sprint 2 · Gestió de processos, còpies de seguretat i automatització</title>
+<title>Sprint 2 · Processos, còpies de seguretat, usuaris i permisos</title>
 <link rel="stylesheet" href="../css/estils.css">
 </head>
 <body>
@@ -16,8 +16,8 @@
   </nav>
   <div class="hero-titol">
     <p class="miguetes"><a href="../index.html">Portada</a> / <a href="../sprints.html">Índex de sprints</a> / Sprint 2</p>
-    <h1>Sprint 2 · Processos, còpies de seguretat i automatització</h1>
-    <p class="subtitol">Part 1: Gestió de processos · Part 2: Còpies de seguretat i tasques programades a Ubuntu</p>
+    <h1>Sprint 2 · Processos, còpies de seguretat, usuaris i permisos</h1>
+    <p class="subtitol">Part 1: Gestió de processos · Part 2: Còpies de seguretat i automatització · Part 3: Usuaris, entorn i permisos a Ubuntu</p>
   </div>
 </header>
 
@@ -47,6 +47,16 @@
         <tr><td>2.4</td><td><a href="#copies-sala4">Sala 4 · Còpia completa i incremental amb Déjà Dup</a></td></tr>
         <tr><td>2.5</td><td><a href="#copies-sala5">Sala 5 · Automatització de còpies nocturnes amb cron</a></td></tr>
         <tr><td>2.6</td><td><a href="#copies-sala6">Sala 6 · Informe diari amb anacron i frase secreta</a></td></tr>
+
+        <tr><td colspan="2"><strong>Part 3 · Gestió d'usuaris, entorn i permisos (Missió: Obrim el gimnàs)</strong></td></tr>
+        <tr><td>3.0</td><td><a href="#usuaris-nivell0">Nivell 0 · Muntatge de l'estructura del gimnàs i script porta.sh</a></td></tr>
+        <tr><td>3.1</td><td><a href="#usuaris-nivell1">Nivell 1 · Alta d'usuaris i grups (adduser i addgroup)</a></td></tr>
+        <tr><td>3.2</td><td><a href="#usuaris-nivell2">Nivell 2 · Consulta d'usuaris i grups amb getent</a></td></tr>
+        <tr><td>3.3</td><td><a href="#usuaris-nivell3">Nivell 3 · Assignació de propietari i grup (chgrp i chown)</a></td></tr>
+        <tr><td>3.4</td><td><a href="#usuaris-nivell4">Nivell 4 · Fitxes privades amb permisos numèrics (chmod 640)</a></td></tr>
+        <tr><td>3.5</td><td><a href="#usuaris-nivell5">Nivell 5 · Rutina setmanal amb permisos simbòlics (chmod g+w)</a></td></tr>
+        <tr><td>3.6</td><td><a href="#usuaris-nivell6">Nivell 6 · Entorn d'usuari (.bashrc) i carta de benvinguda (/etc/skel)</a></td></tr>
+        <tr><td>3.7</td><td><a href="#usuaris-final">Fi de la missió · Validació final i neteja</a></td></tr>
       </tbody>
     </table>
 
@@ -186,8 +196,8 @@
         <li><code>rsync -av --delete --backup --backup-dir=/mnt/copies/esborrats ...</code>: sincronització segura que desa <code>cita.txt</code> a <code>/mnt/copies/esborrats</code>.</li>
       </ul>
       <img src="../img/Captura de pantalla de 2026-12-01 19-47-37.png" alt="Captura 3 (Còpies): Sortida de --dry-run, clau de la sala 2 i contingut de /mnt/copies/esborrats">
-      <img src="../img/Captura de pantalla de 2026-12-01 19-47-54.png">
-      <img src="../img/Captura de pantalla de 2026-12-01 19-48-04.png">
+      <img src="../img/Captura de pantalla de 2026-12-01 19-47-54.png" alt="Captura 3b (Còpies): Recuperació de la clau 2 amb rsync">
+      <img src="../img/Captura de pantalla de 2026-12-01 19-48-04.png" alt="Captura 3c (Còpies): Contingut de /mnt/copies/esborrats després de la sincronització segura">
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
     </article>
 
@@ -201,7 +211,7 @@
         <li><code>sudo dd if=/mnt/copies/caixa.img of=/dev/sdc2 bs=1M status=progress</code>: restauració de la partició i lectura de <code>/mnt/caixa/clau3.txt</code>.</li>
       </ul>
       <img src="../img/Captura de pantalla de 2026-12-01 19-50-48.png" alt="Captura 4 (Còpies): Hashes sha256sum iguals, ls /mnt/caixa buit i clau de la sala 3 recuperada">
-      <img src="../img/Captura de pantalla de 2026-12-01 19-50-56.png">
+      <img src="../img/Captura de pantalla de 2026-12-01 19-50-56.png" alt="Captura 4b (Còpies): Restauració de la partició amb dd i lectura de clau3.txt">
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
     </article>
 
@@ -214,7 +224,7 @@
         <li><code>./desastre.sh 4</code>, restauració gràfica de <code>notes/clau4.txt</code> i comprovació amb <code>cat ~/sala/notes/clau4.txt</code>.</li>
       </ul>
       <img src="../img/Captura de pantalla de 2026-12-01 20-00-03.png" alt="Captura 5 (Còpies): Finestra de Déjà Dup amb les còpies realitzades i clau de la sala 4">
-      <img src="..img/Captura de pantalla de 2026-12-01 20-00-20.png">
+      <img src="../img/Captura de pantalla de 2026-12-01 20-00-20.png" alt="Captura 5b (Còpies): Comprovació al terminal de la restauració de clau4.txt">
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
     </article>
 
@@ -227,7 +237,7 @@
         <li><code>0 2 * * * /home/$USER/escape/copia_nit.sh</code> i <code>crontab -l</code>: programació definitiva diària a les 02:00 h.</li>
       </ul>
       <img src="../img/Captura de pantalla de 2026-12-01 20-06-17.png" alt="Captura 6 (Còpies): Registre ~/copies.log amb la clau de la sala 5 i sortida de crontab -l">
-      <img src="..img/Captura de pantalla de 2026-12-01 20-06-39.png"
+      <img src="../img/Captura de pantalla de 2026-12-01 20-06-39.png" alt="Captura 6b (Còpies): Verificació de la programació definitiva a crontab -l">
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
     </article>
 
@@ -241,6 +251,104 @@
         <li><code>cat /var/log/informe-sala.log</code> i <code>sudo cat /var/spool/anacron/cron.daily</code>: verificació de l'informe, nova marca de data i frase secreta amb <code>echo</code>.</li>
       </ul>
       <img src="../img/Captura de pantalla de 2026-12-01 20-11-30.png" alt="Captura 7 (Còpies): Sortida de /var/log/informe-sala.log i marca d'anacron després de reiniciar">
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+    </article>
+
+    <!-- ================= PART 3: GESTIÓ D'USUARIS, ENTORN I PERMISOS ================= -->
+
+    <article class="apartat" id="usuaris-nivell0">
+      <h2>3.0. Muntatge de l'estructura del gimnàs i script porta.sh</h2>
+      <p>En aquesta tercera part es configura el sistema d'usuaris, grups, permisos i entorn del <strong>gimnàs Ritme</strong>. S'ha creat l'estructura base de directoris dins de <code>/srv/gimnas</code> amb les subcarpetes <code>rutines</code> i <code>fitxes</code>, els fitxers inicials de prova i l'script de comprovació <code>~/porta.sh</code> per validar cada nivell de la missió.</p>
+      <ul>
+        <li><code>sudo mkdir -p /srv/gimnas && cd /srv/gimnas && sudo mkdir rutines fitxes</code>: creació de l'arbre de directoris del gimnàs.</li>
+        <li><code>sudo touch rutines/setmana.txt fitxes/berta.txt fitxes/nil.txt</code>: creació dels fitxers de rutines i fitxes personals.</li>
+        <li><code>~/porta.sh</code> i <code>sudo bash ~/porta.sh 9</code>: instal·lació i verificació inicial de l'script de portes.</li>
+      </ul>
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+    </article>
+
+    <article class="apartat" id="usuaris-nivell1">
+      <h2>3.1. Alta d'usuaris i grups (adduser i addgroup)</h2>
+      <p>Per organitzar els accessos del gimnàs s'han donat d'alta els comptes dels tres usuaris (<code>rita</code> com a monitora, i <code>berta</code> i <code>nil</code> com a socis) amb contrasenya comuna de prova, i s'han creat els grups <code>monitors</code> i <code>socis</code>. A continuació, s'ha afegit cada usuari al seu grup corresponent i s'ha comprovat la pertinença amb l'ordre <code>id</code>.</p>
+      <ul>
+        <li><code>sudo adduser rita</code>, <code>sudo adduser berta</code> i <code>sudo adduser nil</code>: creació interactiva dels comptes i dels seus directoris personals.</li>
+        <li><code>sudo addgroup monitors</code> i <code>sudo addgroup socis</code>: creació dels grups de rol del gimnàs.</li>
+        <li><code>sudo adduser rita monitors</code>, <code>sudo adduser berta socis</code> i <code>sudo adduser nil socis</code>: assignació dels grups secundaris.</li>
+        <li><code>id rita</code>, <code>id berta</code>, <code>id nil</code> i <code>sudo bash ~/porta.sh 1</code>: comprovació dels identificadors (UID, GID i grups) i validació de la porta 1.</li>
+      </ul>
+      <img src="../img/Captura de pantalla de 2026-12-02 11-22-40.png" alt="Captura 1 (Usuaris): Sortides d'id rita, id berta i id nil amb els grups assignats">
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+    </article>
+
+    <article class="apartat" id="usuaris-nivell2">
+      <h2>3.2. Consulta d'usuaris i grups amb getent</h2>
+      <p>A Linux la informació dels comptes i grups es guarda als fitxers del sistema (<code>/etc/passwd</code> i <code>/etc/group</code>), però la manera recomanada de consultar-la és amb <code>getent</code>. S'han inspeccionat les entrades dels usuaris i grups creats, i s'ha desat el llistat dels grups del gimnàs en el fitxer <code>~/llista.txt</code> mitjançant una redirecció.</p>
+      <ul>
+        <li><code>getent passwd rita berta nil</code>: consulta del nom d'usuari, UID, GID, directori personal i shell de cada compte.</li>
+        <li><code>getent group monitors socis</code>: comprovació dels membres assignats a cada grup.</li>
+        <li><code>getent group monitors socis > ~/llista.txt</code> i <code>cat ~/llista.txt</code>: exportació i verificació del fitxer demanat per obrir la porta 2.</li>
+      </ul>
+      <img src="../img/Captura de pantalla de 2026-12-02 11-26-01.png" alt="Captura 2 (Usuaris): Sortides de getent passwd i getent group guardades a ~/llista.txt">
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+    </article>
+
+    <article class="apartat" id="usuaris-nivell3">
+      <h2>3.3. Assignació de propietari i grup (chgrp i chown)</h2>
+      <p>Inicialment tots els directoris i fitxers creats amb <code>sudo</code> pertanyen a <code>root:root</code>. Perquè els permisos funcionin segons la política del gimnàs, s'ha reassignat el grup de la carpeta <code>rutines</code> a <code>monitors</code> i s'ha establert cada soci com a propietari de la seva pròpia fitxa mantenint el grup <code>monitors</code>.</p>
+      <ul>
+        <li><code>sudo chgrp monitors /srv/gimnas/rutines</code>: canvi del grup propietari de la carpeta de rutines.</li>
+        <li><code>sudo chown berta:monitors /srv/gimnas/fitxes/berta.txt</code> i <code>sudo chown nil:monitors /srv/gimnas/fitxes/nil.txt</code>: assignació simultània d'usuari i grup a cada fitxa.</li>
+        <li><code>ls -ld /srv/gimnas/rutines</code> i <code>ls -l /srv/gimnas/fitxes</code>: verificació dels nous propietaris i validació amb <code>sudo bash ~/porta.sh 3</code>.</li>
+      </ul>
+      <img src="../img/Captura de pantalla de 2026-12-02 11-28-50.png" alt="Captura 3 (Usuaris): Sortides de ls -ld /srv/gimnas/rutines i ls -l /srv/gimnas/fitxes">
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+    </article>
+
+    <article class="apartat" id="usuaris-nivell4">
+      <h2>3.4. Fitxes privades amb permisos numèrics (chmod 640)</h2>
+      <p>Les fitxes mèdiques i d'entrenament han de ser privades: només el propietari hi pot llegir i escriure (<code>6 = rw-</code>), el grup <code>monitors</code> només les pot llegir (<code>4 = r--</code>) i la resta d'usuaris no hi tenen cap accés (<code>0 = ---</code>). Un cop aplicat <code>chmod 640</code>, s'han comprovat els accessos reals canviant d'identitat amb <code>su -</code>.</p>
+      <ul>
+        <li><code>sudo chmod 640 /srv/gimnas/fitxes/berta.txt /srv/gimnas/fitxes/nil.txt</code>: aplicació dels permisos numèrics (<code>-rw-r-----</code>).</li>
+        <li>Prova com a <code>berta</code> (<code>su - berta</code>): pot escriure i llegir <code>berta.txt</code>, però rep <em>Permission denied</em> en intentar llegir <code>nil.txt</code>.</li>
+        <li>Prova com a <code>rita</code> (<code>su - rita</code>): pot llegir <code>berta.txt</code> per pertànyer a <code>monitors</code>, però no hi pot escriure.</li>
+      </ul>
+      <img src="../img/Captura de pantalla de 2026-12-02 11-32-44.png" alt="Captura 4 (Usuaris): Proves de permisos 640 iniciant sessió com a berta i com a rita">
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+    </article>
+
+    <article class="apartat" id="usuaris-nivell5">
+      <h2>3.5. Rutina setmanal amb permisos simbòlics (chmod g+w)</h2>
+      <p>En provar de crear una nova rutina dins de <code>/srv/gimnas/rutines</code> com a <code>rita</code>, el sistema ho denega perquè el grup <code>monitors</code> només disposa de lectura i pas (<code>r-x</code>). S'ha utilitzat la notació simbòlica <code>g+w</code> per afegir el permís d'escriptura al grup sense alterar la resta de permisos, verificant després que els monitors poden crear fitxers i els socis només llistar-los.</p>
+      <ul>
+        <li><code>sudo chmod g+w /srv/gimnas/rutines</code> i <code>ls -ld /srv/gimnas/rutines</code>: activació de permisos <code>drwxrwxr-x</code> al directori.</li>
+        <li>Prova com a <code>rita</code>: creació satisfactòria de <code>/srv/gimnas/rutines/dilluns.txt</code> amb <code>touch</code>.</li>
+        <li>Prova com a <code>berta</code>: error <em>Permission denied</em> en intentar crear <code>intrus.txt</code>, però accés de lectura permès amb <code>ls /srv/gimnas/rutines</code>.</li>
+      </ul>
+      <img src="../img/Captura de pantalla de 2026-12-02 11-39-07.png" alt="Captura 5 (Usuaris): Permisos rwx del grup a rutines, creació de dilluns.txt per Rita i rebuig a Berta">
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+    </article>
+
+    <article class="apartat" id="usuaris-nivell6">
+      <h2>3.6. Entorn d'usuari (.bashrc) i carta de benvinguda (/etc/skel)</h2>
+      <p>Per personalitzar l'entorn de treball s'ha configurat un àlies persistent al fitxer <code>~/.bashrc</code> de <code>rita</code>. A més, per garantir que cada nou soci rebi automàticament una carta de benvinguda en donar-se d'alta, s'ha col·locat <code>benvinguda.txt</code> dins del directori plantilla <code>/etc/skel</code> i s'ha comprovat creant un usuari de prova (<code>pol</code>).</p>
+      <ul>
+        <li><code>echo "alias entreno='echo Avui toca fer sentadilles'" >> ~/.bashrc</code> i <code>source ~/.bashrc</code>: definició i càrrega de l'àlies <code>entreno</code> a la sessió de <code>rita</code>.</li>
+        <li><code>echo "Benvingut o benvinguda al gimnàs Ritme" | sudo tee /etc/skel/benvinguda.txt</code>: creació de la plantilla global per a nous comptes.</li>
+        <li><code>sudo useradd -m -s /bin/bash pol</code> i <code>sudo ls -a /home/pol</code>: comprovació que <code>/home/pol</code> hereta automàticament <code>benvinguda.txt</code>.</li>
+      </ul>
+      <img src="../img/Captura de pantalla de 2026-12-02 11-42-34.png" alt="Captura 6 (Usuaris): Execució de l'àlies entreno de Rita i verificació de /home/pol/benvinguda.txt">
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+    </article>
+
+    <article class="apartat" id="usuaris-final">
+      <h2>3.7. Fi de la missió · Validació final i neteja</h2>
+      <p>Un cop superades les sis portes de comprovació, s'ha executat la verificació final de l'script <code>porta.sh</code> per confirmar que tots els requisits d'usuaris, grups, permisos i entorn del gimnàs funcionen correctament. Finalment, s'ha fet la neteja de l'usuari temporal de prova i de la plantilla d'<code>/etc/skel</code> per deixar el sistema en ordre.</p>
+      <ul>
+        <li><code>sudo bash ~/porta.sh final</code>: obertura de la porta final i confirmació global de la pràctica.</li>
+        <li><code>sudo userdel -r pol</code>: eliminació de l'usuari de prova juntament amb el seu directori personal.</li>
+        <li><code>sudo rm /etc/skel/benvinguda.txt</code>: retirada de la plantilla de prova de <code>/etc/skel</code>.</li>
+      </ul>
+      <img src="../img/Captura de pantalla de 2026-12-02 11-42-58.png" alt="Captura 7 (Usuaris): Execució de sudo bash ~/porta.sh final amb totes les portes obertes">
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
     </article>
   </section>
