@@ -160,7 +160,7 @@
         <li><code>sudo systemctl daemon-reload && sudo mount -a</code> i <code>sudo chown $USER: /mnt/copies</code>: aplicació del muntatge i permisos d'escriptura per a l'usuari.</li>
         <li><code>./crea_sala.sh</code> i <code>lsblk -f /dev/sdc</code>: inicialització de l'escape room i verificació de les particions muntades.</li>
       </ul>
-      <img src="../img/Captura de pantalla de 2026-11-24 19-39-22.png" alt="Captura 1 (Còpies): Sortida de lsblk -f /dev/sdc amb les dues particions muntades i ./crea_sala.sh">
+      <img src="../img/Captura de pantalla de 2026-12-01 19-21-20.png" alt="Captura 1 (Còpies): Sortida de lsblk -f /dev/sdc amb les dues particions muntades i ./crea_sala.sh">
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
     </article>
 
@@ -172,7 +172,7 @@
         <li><code>./desastre.sh 1</code> i <code>ls ~/sala</code>: simulació de pèrdua de <code>~/sala/expedients</code>.</li>
         <li><code>cp -a /mnt/copies/sala_cp/expedients ~/sala/</code> i <code>cat ~/sala/expedients/clau1.txt</code>: restauració i lectura de la clau 1.</li>
       </ul>
-      <img src="../img/Captura de pantalla de 2026-11-24 19-41-37.png" alt="Captura 2 (Còpies): ls ~/sala després del desastre 1 i recuperació de la clau de la sala 1">
+      <img src="../img/Captura de pantalla de 2026-12-01 19-43-07.png" alt="Captura 2 (Còpies): ls ~/sala després del desastre 1 i recuperació de la clau de la sala 1">
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
     </article>
 
@@ -185,7 +185,9 @@
         <li><code>rsync -av /mnt/copies/sala_rsync/fotos/clau2.txt ~/sala/fotos/</code>: recuperació de la clau 2 en sentit invers.</li>
         <li><code>rsync -av --delete --backup --backup-dir=/mnt/copies/esborrats ...</code>: sincronització segura que desa <code>cita.txt</code> a <code>/mnt/copies/esborrats</code>.</li>
       </ul>
-      <img src="../img/Captura de pantalla de 2026-11-24 19-46-45.png" alt="Captura 3 (Còpies): Sortida de --dry-run, clau de la sala 2 i contingut de /mnt/copies/esborrats">
+      <img src="../img/Captura de pantalla de 2026-12-01 19-47-37.png" alt="Captura 3 (Còpies): Sortida de --dry-run, clau de la sala 2 i contingut de /mnt/copies/esborrats">
+      <img src="../img/Captura de pantalla de 2026-12-01 19-47-54.png">
+      <img src="../img/Captura de pantalla de 2026-12-01 19-48-04.png">
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
     </article>
 
@@ -198,7 +200,8 @@
         <li><code>./desastre.sh 3</code> i <code>ls /mnt/caixa</code>: formatatge de la partició i comprovació de la pèrdua de dades.</li>
         <li><code>sudo dd if=/mnt/copies/caixa.img of=/dev/sdc2 bs=1M status=progress</code>: restauració de la partició i lectura de <code>/mnt/caixa/clau3.txt</code>.</li>
       </ul>
-      <img src="../img/Captura de pantalla de 2026-11-24 19-57-29.png" alt="Captura 4 (Còpies): Hashes sha256sum iguals, ls /mnt/caixa buit i clau de la sala 3 recuperada">
+      <img src="../img/Captura de pantalla de 2026-12-01 19-50-48.png" alt="Captura 4 (Còpies): Hashes sha256sum iguals, ls /mnt/caixa buit i clau de la sala 3 recuperada">
+      <img src="../img/Captura de pantalla de 2026-12-01 19-50-56.png">
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
     </article>
 
@@ -210,7 +213,8 @@
         <li>Configuració a <em>Còpies de seguretat</em>: selecció exclusiva de <code>~/sala</code>, primera còpia completa i segona còpia incremental.</li>
         <li><code>./desastre.sh 4</code>, restauració gràfica de <code>notes/clau4.txt</code> i comprovació amb <code>cat ~/sala/notes/clau4.txt</code>.</li>
       </ul>
-      <img src="../img/Captura de pantalla de 2026-11-24 20-16-24.png" alt="Captura 5 (Còpies): Finestra de Déjà Dup amb les còpies realitzades i clau de la sala 4">
+      <img src="../img/Captura de pantalla de 2026-12-01 20-00-03.png" alt="Captura 5 (Còpies): Finestra de Déjà Dup amb les còpies realitzades i clau de la sala 4">
+      <img src="..img/Captura de pantalla de 2026-12-01 20-00-20.png">
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
     </article>
 
@@ -222,7 +226,8 @@
         <li><code>crontab -e</code> amb <code>* * * * * /home/$USER/escape/copia_nit.sh</code>: prova d'execució cada minut per obtenir la clau 5.</li>
         <li><code>0 2 * * * /home/$USER/escape/copia_nit.sh</code> i <code>crontab -l</code>: programació definitiva diària a les 02:00 h.</li>
       </ul>
-      <img src="../img/Captura de pantalla de 2026-11-24 20-34-13.png" alt="Captura 6 (Còpies): Registre ~/copies.log amb la clau de la sala 5 i sortida de crontab -l">
+      <img src="../img/Captura de pantalla de 2026-12-01 20-06-17.png" alt="Captura 6 (Còpies): Registre ~/copies.log amb la clau de la sala 5 i sortida de crontab -l">
+      <img src="..img/Captura de pantalla de 2026-12-01 20-06-39.png"
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
     </article>
 
@@ -235,8 +240,7 @@
         <li><code>sudo rm /var/spool/anacron/cron.daily && sudo reboot</code>: eliminació de la marca temporal i reinici del sistema.</li>
         <li><code>cat /var/log/informe-sala.log</code> i <code>sudo cat /var/spool/anacron/cron.daily</code>: verificació de l'informe, nova marca de data i frase secreta amb <code>echo</code>.</li>
       </ul>
-      <img src="../img/Captura de pantalla de 2026-11-24 20-44-04.png" alt="Captura 7 (Còpies): Sortida de /var/log/informe-sala.log i marca d'anacron després de reiniciar">
-      <img src="../img/Captura de pantalla de 2026-11-24 20-52-07.png" alt="Captura 7b (Còpies): Frase secreta completa amb les sis claus">
+      <img src="../img/Captura de pantalla de 2026-12-01 20-11-30.png" alt="Captura 7 (Còpies): Sortida de /var/log/informe-sala.log i marca d'anacron després de reiniciar">
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
     </article>
   </section>
